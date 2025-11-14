@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Boss — AI Studio</title>
+  <style>
+    :root{--bg:#060606;--card:#121212;--muted:#d1cfcf;--gold:#f5c542;--glass:rgba(255,255,255,0.03);}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, Roboto, Arial;color:var(--muted);background:radial-gradient(circle at 10% 10%, rgba(245,197,66,0.03), transparent 10%), var(--bg);scroll-behavior:smooth}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo-wrap{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#2b1b00,#4a2e00);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(245,197,66,0.08)}
+    .logo-text{font-weight:800;color:var(--gold);letter-spacing:1px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{padding:80px 20px;text-align:center;position:relative;overflow:hidden}
+    .hero-inner{max-width:1200px;margin:0 auto}
+    h1{font-size:44px;margin:0 0 14px;color:var(--gold);text-shadow:0 0 30px rgba(245,197,66,0.12)}
+    p.lead{color:#ffecc7;max-width:900px;margin:0 auto 20px;font-size:18px}
+    .cta{display:inline-block;padding:14px 28px;border-radius:12px;background:var(--gold);color:#000;font-weight:800;text-decoration:none;box-shadow:0 10px 40px rgba(245,197,66,0.12)}
+
+    /* services */
+    .section{padding:56px 20px}
+    .container{max-width:1100px;margin:0 auto}
+    .grid{display:grid;gap:20px}
+    .services-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:linear-gradient(180deg,var(--card),#0f0f0f);padding:20px;border-radius:14px;border:1px solid rgba(245,197,66,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.6);transition:transform .35s,box-shadow .35s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(249,206,96,0.06)}
+    .card h3{margin:0 0 8px;color:var(--gold)}
+    .card p{margin:0;color:#cfc3a1}
+    .icon{width:48px;height:48px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;margin-right:12px;background:linear-gradient(180deg,rgba(245,197,66,0.12),rgba(245,197,66,0.06));}
+
+    /* pricing */
+    .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .price-box{background:linear-gradient(180deg,#0f0f0f,#0a0a0a);Padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);text-align:center}
+    .price-box h4{color:var(--gold);margin:0}
+    .price-box .amount{font-size:22px;margin:10px 0;font-weight:800;color:#fff}
+
+    /* forms area */
+    .forms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+
+    /* Testimonials */
+    .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .testimonial{background:var(--glass);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .testimonial b{color:var(--gold)}
+
+    /* payment / QR */
+    .payment-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:18px}
+    .pay-card{background:linear-gradient(180deg,#111,#0a0a0a);padding:18px;border-radius:12px;border:1px solid rgba(245,197,66,0.06);min-width:260px;text-align:center}
+    .qr-box{width:260px;height:260px;border-radius:12px;background:#060606;border:2px dashed rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;color:#666}
+
+    /* footer */
+    footer{padding:26px;text-align:center;border-top:1px solid rgba(255,255,255,0.03);margin-top:40px;background:linear-gradient(90deg,rgba(245,197,66,0.02),transparent)}
+
+    /* small screens */
+    @media(max-width:720px){h1{font-size:28px}.cta{padding:12px 20px}}
+
+    /* subtle floating particles (CSS-only small effect) */
+    .particle{position:absolute;border-radius:50%;opacity:0.06;background:radial-gradient(circle,#f5c542,#f5c542);filter:blur(30px)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-wrap"><div class="logo-text">DB</div></div>
+      <div>
+        <div style="font-weight:900;color:var(--gold);font-size:18px">Digital Boss</div>
+        <div style="font-size:12px;color:#bdb0a0">AI Voice · Avatars · Films · Bots</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#forms">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="particle" style="width:420px;height:420px;left:8%;top:10%;"></div>
+    <div class="particle" style="width:260px;height:260px;right:6%;top:20%;opacity:0.04"></div>
+
+    <div class="hero-inner">
+      <h1>Build your Digital Twin — Fast, Secure, Premium</h1>
+      <p class="lead">Digital Boss crafts ultra-real AI Voice Clones, Photo-to-Talking Avatars, Emotional Personal Films and custom AI Companion Bots. No tech skills needed — we deliver studio-grade results.</p>
+      <a class="cta" href="#forms">Start Order • WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h2 style="text-align:center;color:var(--gold);margin-bottom:10px">Our Services</h2>
+      <div class="grid services-grid">
+        <div class="card"><div style="display:flex;align-items:center"><div class="icon"><!-- mic svg -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" stroke="#1a1000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div><div><h3>AI Voice Clone</h3><p>High-fidelity voice twins for content, ads and automation — created from short voice samples.</p></div></div></div>
+
+        <div class="card"><div style="display:flex;align-items:center"><div class="icon"><!-- face svg -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="3" stroke="#1a1000" stroke-width="1.2"/><path d="M4 20c1.5-3 4.5-5 8-5s6.5 2 8 5" stroke="#1a1000" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div><div><h3>Talking Face Avatar</h3><p>Turn photos into lifelike speaking avatars for intros, promos and short films.</p></div></div></div>
+
+        <div class="card"><div style="display:flex;align-items:center"><div class="icon"><!-- film svg -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="20" height="14" rx="2" stroke="#1a1000" stroke-width="1.2"/><path d="M7 3v4" stroke="#1a1000" stroke-width="1.2"/></svg>
+        </div><div><h3>AI Personal Film</h3><p>Emotional 10–30 minute films built from photos, voice notes and stories — studio-style output.</p></div></div></div>
+
+        <div class="card"><div style="display:flex;align-items:center"><div class="icon"><!-- heart chat svg -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.8 8.6c0 4.1-4.2 7.6-8.2 11.1-4-3.5-8.2-7-8.2-11.1 0-2 1.7-3.6 3.7-3.6 1.5 0 2.7.9 3.3 2.1.6-1.2 1.8-2.1 3.3-2.1 2 0 3.7 1.6 3.7 3.6z" stroke="#1a1000" stroke-width="1"/></svg>
+        </div><div><h3>AI Companion Bot</h3><p>Custom conversational companion (GF/BF) or support bot — personalised tone, language and memory.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2 style="text-align:center;color:var(--gold)">Pricing Packages</h2>
+      <div class="pricing">
+        <div class="price-box"><h4>Basic</h4><div class="amount">₹1,499</div><div>Text-only Companion Bot</div></div>
+        <div class="price-box"><h4>Pro</h4><div class="amount">₹7,999</div><div>Voice Clone + Avatar + 10 Reels</div></div>
+        <div class="price-box"><h4>Ultra</h4><div class="amount">₹19,999</div><div>Full Clone + Personality + 1 AI Film</div></div>
+        <div class="price-box"><h4>Legend</h4><div class="amount">₹49,999</div><div>Digital Afterlife Avatar + Memory Library</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forms" class="section">
+    <div class="container">
+      <h2 style="text-align:center;color:var(--gold)">Order & Brief Forms</h2>
+      <p style="text-align:center;color:#cdbf9e;max-width:760px;margin:0 auto 18px">Paste your Google Forms links below (voice / avatar / film / bot). Clients will fill these after payment or while messaging on WhatsApp.</p>
+      <div class="forms-grid">
+        <div class="card"><h3>Voice Clone Form</h3><p>Upload voice sample (30–90s), language, permissions.</p><div style="margin-top:12px"><a class="cta" href="#">Add Form Link</a></div></div>
+        <div class="card"><h3>Avatar Form</h3><p>Upload 6–15 clear photos, preferred language and script.</p><div style="margin-top:12px"><a class="cta" href="#">Add Form Link</a></div></div>
+        <div class="card"><h3>AI Film Form</h3><p>Upload 20–60 photos, timeline, captions and story notes.</p><div style="margin-top:12px"><a class="cta" href="#">Add Form Link</a></div></div>
+        <div class="card"><h3>Companion Bot Form</h3><p>Personality choices, tone, lang, sample messages.</p><div style="margin-top:12px"><a class="cta" href="#">Add Form Link</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 style="text-align:center;color:var(--gold)">What Clients Say</h2>
+      <div class="test-grid">
+        <div class="testimonial"><b>Rohit S.</b><p>"Digital Boss made my voice clone — output was studio-ready. Followers noticed immediately."</p></div>
+        <div class="testimonial"><b>Priya K.</b><p>"The AI film for my parents' anniversary made everyone cry. Quality was premium."</p></div>
+        <div class="testimonial"><b>Aman D.</b><p>"Avatar video went viral on Instagram — I gained 5k followers in days."</p></div>
+        <div class="testimonial"><b>Simran L.</b><p>"Companion bot feels human. Perfect tone and memory. Best ₹1499 spent."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container" style="text-align:center">
+      <h2 style="color:var(--gold)">Payments & Contact</h2>
+      <p style="color:#d6c9a0;max-width:800px;margin:0 auto">Pay via PhonePe UPI or start a WhatsApp conversation to place a custom order. After payment, we'll ask you to fill the corresponding form and upload files.</p>
+
+      <div class="payment-row">
+        <div class="pay-card">
+          <div style="font-weight:800;color:var(--gold);">Pay via PhonePe</div>
+          <div style="margin:10px 0;font-size:14px;color:#cdbf9e">UPI ID: <b>Writersangam@ybl</b></div>
+          <div style="margin-top:10px"><a class="cta" href="upi://pay?pa=Writersangam@ybl&pn=DigitalBoss&cu=INR" style="background:var(--gold);color:#000">Pay Now</a></div>
+        </div>
+
+        <div class="pay-card">
+          <div style="font-weight:800;color:var(--gold);">Order on WhatsApp</div>
+          <div style="margin:10px 0;font-size:14px;color:#cdbf9e">Message us to start: <b>+91 9001579592</b></div>
+          <div style="margin-top:10px"><a class="cta" href="https://wa.me/9001579592">Chat on WhatsApp</a></div>
+        </div>
+
+        <div class="qr-box" title="Replace this box with your PhonePe QR image">
+          <div style="text-align:center;color:#7b6d52">QR CODE IMAGE</div>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;color:#bfae7b;">After payment — send the UPI txn screenshot on WhatsApp and we will share the relevant form link.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-weight:800;color:var(--gold);">Digital Boss</div>
+    <div style="font-size:13px;color:#bfb7a3;margin-top:6px">Future-ready AI services — Voice, Avatars, Films & Bots</div>
+    <div style="margin-top:10px;color:#8b7f63;font-size:13px">© 2025 Digital Boss — All Rights Reserved</div>
+  </footer>
+
+</body>
+</html>
